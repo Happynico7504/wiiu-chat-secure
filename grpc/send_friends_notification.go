@@ -7,6 +7,7 @@ import (
 	nex "github.com/PretendoNetwork/nex-go/v2"
 	"github.com/PretendoNetwork/nex-go/v2/types"
 	friends_wiiu_types "github.com/PretendoNetwork/nex-protocols-go/v2/friends-wiiu/types"
+	nintendo_notifications_constants "github.com/PretendoNetwork/nex-protocols-go/v2/nintendo-notifications/constants"
 	nintendo_notifications_types "github.com/PretendoNetwork/nex-protocols-go/v2/nintendo-notifications/types"
 	"github.com/PretendoNetwork/wiiu-chat/globals"
 	"google.golang.org/grpc/metadata"
@@ -36,6 +37,7 @@ func SendFriendsNotification(caller types.PID, target types.PID, ringing types.B
 	presence.GameKey.TitleVersion = 55
 
 	eventObject := nintendo_notifications_types.NewNintendoNotificationEvent()
+	eventObject.Type = nintendo_notifications_constants.NotificationTypeFriendStartedTitleWiiU
 	eventObject.SenderPID = caller
 	eventObject.DataHolder = types.NewDataHolder()
 	eventObject.DataHolder.Object = presence
